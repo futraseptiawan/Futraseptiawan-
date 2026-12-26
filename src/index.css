@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #111111;
+  --color-paper: #ffffff;
+  --color-grid: #e8e8e8;
+  --color-muted: #555555;
+  --color-surface: #f7f7f7;
+
+  --font-display: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans: "Public Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: #111111;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #111111;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid #111111;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    [data-reveal],
+    .hero-enter {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}
+
+.swiss-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Minimalist Swiss Editorial Scroll Motion */
+@keyframes swissHeroEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-enter {
+  animation: swissHeroEnter 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+[data-reveal='up'] {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+[data-reveal='up'][data-reveal-visible='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+[data-reveal='fade'] {
+  opacity: 0;
+  transition: opacity 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+}
+
+[data-reveal='fade'][data-reveal-visible='true'] {
+  opacity: 1;
+}
+
+[data-reveal='line'] {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+[data-reveal='line'][data-reveal-visible='true'] {
+  transform: scaleX(1);
+}
+
+/* Dedicated A4 Landscape print stylesheet for the PDF Portfolio version */
+.print-deck-root {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  html,
+  body {
+    width: 297mm;
+    height: auto;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  [data-reveal],
+  .hero-enter {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .web-portfolio-shell,
+  .screen-only-modal {
+    display: none !important;
+  }
+
+  .print-deck-root {
+    display: block !important;
+    width: 297mm !important;
+  }
+
+  .a4-print-page {
+    width: 297mm !important;
+    height: 210mm !important;
+    page-break-after: always;
+    break-after: page;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  .a4-print-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
